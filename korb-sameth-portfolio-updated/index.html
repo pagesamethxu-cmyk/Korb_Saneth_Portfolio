@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal Portfolio of Korb Sameth - Telegram Bot & Frontend Developer. Showing off 1 year of Telegram Bot experience and 5 months of Frontend experience.">
+  <title>Korb Sameth | Personal Portfolio</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Remix Icons (Premium Icon Pack) -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Dynamic Background Glow Blobs -->
+  <div class="glow-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Header Section -->
+  <header class="header">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-accent">&lt;</span>Sameth<span class="logo-accent">.K /&gt;</span>
+      </a>
+      
+      <!-- Desktop Nav Links -->
+      <nav class="nav-links">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#repositories" class="nav-link">Repos</a>
+        <a href="#contact" class="nav-link nav-btn">Contact Me</a>
+      </nav>
+
+      <!-- Hamburger Menu for Mobile -->
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+        <i class="ri-menu-3-line"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <a href="#" class="logo">
+        <span class="logo-accent">&lt;</span>Sameth<span class="logo-accent">.K /&gt;</span>
+      </a>
+      <button class="drawer-close" id="drawerClose" aria-label="Close Menu">
+        <i class="ri-close-line"></i>
+      </button>
+    </div>
+    <div class="drawer-links">
+      <a href="#home" class="drawer-link">Home</a>
+      <a href="#about" class="drawer-link">About</a>
+      <a href="#skills" class="drawer-link">Skills</a>
+      <a href="#projects" class="drawer-link">Projects</a>
+      <a href="#contact" class="drawer-link drawer-btn">Contact Me</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="section-container hero-container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            Available for Freelance & Projects
+          </div>
+          <h1 class="hero-title">
+            Hi, I am <br>
+            <span class="text-gradient">Korb Sameth</span>
+          </h1>
+          <h2 class="hero-subtitle">
+            I build <span id="typing-text" class="typed-cursor">Telegram Bots</span>
+          </h2>
+          <p class="hero-description" id="hero-about-text">
+            Specializing in intelligent automation workflows using Telegram Bots and crafting modern, interactive, and responsive web user interfaces.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              View My Work <i class="ri-arrow-right-up-line"></i>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              Let's Connect <i class="ri-chat-3-line"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Tech Sphere Graphic -->
+        <div class="hero-visual">
+          <div class="sphere-container">
+            <div class="tech-sphere">
+              <div class="sphere-core"></div>
+              <div class="orbit orbit-1">
+                <i class="ri-telegram-fill tech-icon icon-tg"></i>
+              </div>
+              <div class="orbit orbit-2">
+                <i class="ri-html5-fill tech-icon icon-html"></i>
+              </div>
+              <div class="orbit orbit-3">
+                <i class="ri-javascript-fill tech-icon icon-js"></i>
+              </div>
+              <div class="orbit orbit-4">
+                <i class="ri-terminal-box-fill tech-icon icon-py"></i>
+              </div>
+              <div class="orbit orbit-5">
+                <i class="ri-java-fill tech-icon icon-java"></i>
+              </div>
+              <div class="orbit orbit-6">
+                <i class="ri-css3-fill tech-icon icon-css"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title">My Journey & Expertise</h2>
+        </div>
+        
+        <div class="about-grid">
+          <!-- Text content -->
+          <div class="about-info card-glass">
+            <div class="about-profile-header" style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
+              <img src="profile.jpg" alt="Korb Sameth" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-cyan); box-shadow: 0 0 15px var(--glow-cyan);">
+              <h3 class="about-info-title" style="margin-bottom: 0;">Who I Am</h3>
+            </div>
+            <p id="about-detailed-text" class="about-text">
+              I am a passionate developer specializing in building intelligent automation workflows using Telegram Bots and crafting modern, interactive, and responsive web user interfaces. With 1 year of experience in Telegram bots and 5 months in frontend development, I focus on writing clean, efficient, and user-centric code.
+            </p>
+            <div class="about-details">
+              <div class="detail-item">
+                <i class="ri-map-pin-line"></i>
+                <span>Based in Phnom Penh, Cambodia</span>
+              </div>
+              <div class="detail-item">
+                <i class="ri-mail-line"></i>
+                <span>korbsameth@gmail.com</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats / Experience Cards -->
+          <div class="about-stats-container">
+            <div class="stat-card card-glass glow-indigo">
+              <div class="stat-icon-wrapper">
+                <i class="ri-telegram-fill"></i>
+              </div>
+              <div class="stat-content">
+                <span class="stat-number" id="exp-bot">1 Year</span>
+                <span class="stat-label">Telegram Bot Experience</span>
+              </div>
+            </div>
+
+            <div class="stat-card card-glass glow-violet">
+              <div class="stat-icon-wrapper">
+                <i class="ri-code-s-slash-line"></i>
+              </div>
+              <div class="stat-content">
+                <span class="stat-number" id="exp-frontend">5 Months</span>
+                <span class="stat-label">Frontend Web Experience</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">My Toolbox</span>
+          <h2 class="section-title">Technical Capabilities</h2>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Frontend Column -->
+          <div class="skills-card card-glass">
+            <div class="skills-card-header">
+              <i class="ri-window-line"></i>
+              <h3>Frontend Development</h3>
+            </div>
+            <ul class="skills-list" id="skills-frontend-list">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+
+          <!-- Backend & Bot Column -->
+          <div class="skills-card card-glass">
+            <div class="skills-card-header">
+              <i class="ri-terminal-box-line"></i>
+              <h3>Telegram Bot & Backend</h3>
+            </div>
+            <ul class="skills-list" id="skills-backend-list">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+
+          <!-- Tools Column -->
+          <div class="skills-card card-glass">
+            <div class="skills-card-header">
+              <i class="ri-tools-line"></i>
+              <h3>Tools & payment Systems</h3>
+            </div>
+            <ul class="skills-list" id="skills-tools-list">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="projects-grid" id="projects-container">
+      <!-- Dynamically populated by main.js -->
+    </div>
+  </div>
+</section>
+
+    <!-- Repositories Section -->
+    <section id="repositories" class="repositories-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Open‑Source</span>
+          <h2 class="section-title">Repositories &amp; Results</h2>
+        </div>
+        <div class="repo-list">
+          <a href="https://github.com/pagesamethxu-cmyk/thismy-projrctwith-database" target="_blank" class="repo-card card-glass">
+            <h3 class="repo-title"><i class="ri-github-fill" style="margin-right: 8px;"></i>thismy-projrctwith-database</h3>
+          </a>
+          <a href="https://github.com/pagesamethxu-cmyk/project-assignment-oop.cpp" target="_blank" class="repo-card card-glass">
+            <h3 class="repo-title"><i class="ri-github-fill" style="margin-right: 8px;"></i>project-assignment-oop.cpp</h3>
+          </a>
+          <a href="https://github.com/pagesamethxu-cmyk/project-assigment-python" target="_blank" class="repo-card card-glass">
+            <h3 class="repo-title"><i class="ri-github-fill" style="margin-right: 8px;"></i>project-assigment-python</h3>
+          </a>
+          <a href="https://github.com/pagesamethxu-cmyk/contreol-phone" target="_blank" class="repo-card card-glass">
+            <h3 class="repo-title"><i class="ri-github-fill" style="margin-right: 8px;"></i>contreol-phone</h3>
+          </a>
+          <a href="https://github.com/pagesamethxu-cmyk/javaproject" target="_blank" class="repo-card card-glass">
+            <h3 class="repo-title"><i class="ri-github-fill" style="margin-right: 8px;"></i>javaproject</h3>
+          </a>
+          <a href="https://github.com/pagesamethxu-cmyk/sabyshop.project" target="_blank" class="repo-card card-glass">
+            <h3 class="repo-title"><i class="ri-github-fill" style="margin-right: 8px;"></i>sabyshop.project</h3>
+          </a>
+          <a href="https://github.com/pagesamethxu-cmyk/java_swing" target="_blank" class="repo-card card-glass">
+            <h3 class="repo-title"><i class="ri-github-fill" style="margin-right: 8px;"></i>java_swing</h3>
+          </a>
+          <a href="https://github.com/pagesamethxu-cmyk/rentalroom.cs" target="_blank" class="repo-card card-glass">
+            <h3 class="repo-title"><i class="ri-github-fill" style="margin-right: 8px;"></i>rentalroom.cs</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Let's Build Something Cool</h2>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Contact Options -->
+          <div class="contact-info-list">
+            
+            <!-- Email Contact -->
+            <div class="contact-card card-glass">
+              <div class="contact-icon">
+                <i class="ri-mail-send-line"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">Email Me</span>
+                <span class="contact-value" id="contact-email">korbsameth@gmail.com</span>
+              </div>
+              <button class="copy-btn" data-copy="korbsameth@gmail.com" aria-label="Copy Email">
+                <i class="ri-file-copy-line"></i>
+              </button>
+            </div>
+
+            <!-- Phone Contact -->
+            <div class="contact-card card-glass">
+              <div class="contact-icon">
+                <i class="ri-phone-line"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">Call / Telegram</span>
+                <span class="contact-value" id="contact-phone">0972089305</span>
+              </div>
+              <button class="copy-btn" data-copy="0972089305" aria-label="Copy Phone Number">
+                <i class="ri-file-copy-line"></i>
+              </button>
+            </div>
+
+            <!-- Bot Live Result -->
+            <div class="contact-card card-glass glow-indigo">
+              <div class="contact-icon">
+                <i class="ri-telegram-fill"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">Live Telegram Bot</span>
+                <span class="contact-value">@Sabyshop_bot</span>
+              </div>
+              <a href="https://t.me/Sabyshop_bot" target="_blank" rel="noopener noreferrer" class="link-btn" aria-label="Open Bot">
+                <i class="ri-external-link-line"></i>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Contact Form (Interactive Visual Mockup) -->
+          <div class="contact-form-container card-glass">
+            <h3 class="form-title">Send a Quick Message</h3>
+            <form id="contactForm" class="contact-form" onsubmit="event.preventDefault(); alert('Thanks for reaching out! Korb Sameth will respond soon.');">
+              <div class="form-group">
+                <label for="form-name">Name</label>
+                <input type="text" id="form-name" placeholder="Your Name" required>
+              </div>
+              <div class="form-group">
+                <label for="form-email">Email</label>
+                <input type="email" id="form-email" placeholder="your@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="form-message">Message</label>
+                <textarea id="form-message" rows="4" placeholder="Hi Sameth, I'd like to collaborate..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                Send Message <i class="ri-send-plane-fill"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p class="copyright">&copy; 2026 Korb Sameth. All Rights Reserved.</p>
+      <div class="footer-socials">
+        <a href="https://github.com/korbsameth" id="footer-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ri-github-fill"></i></a>
+        <a href="https://t.me/Sabyshop_bot" target="_blank" rel="noopener noreferrer" aria-label="Telegram Bot"><i class="ri-telegram-fill"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>
