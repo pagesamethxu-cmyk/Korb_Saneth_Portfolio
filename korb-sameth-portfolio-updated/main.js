@@ -156,7 +156,7 @@ function initAmbientParticles() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) return;
 
-  const count = 20;
+  const count = window.innerWidth < 640 ? 12 : 20;
   const fragment = document.createDocumentFragment();
 
   for (let i = 0; i < count; i++) {
@@ -312,7 +312,7 @@ function initTypingEffect() {
     "Full-Stack Spring Apps",
     "Responsive Frontends",
     "Digital Marketplaces",
-    "Bakong KHQR Systems"
+    "Video Edits & Animations"
   ];
   let roleIndex = 0;
   let charIndex = 0;
@@ -430,25 +430,37 @@ function initMobileMenu() {
   const menuToggle = document.getElementById('menuToggle');
   const drawerClose = document.getElementById('drawerClose');
   const mobileDrawer = document.getElementById('mobileDrawer');
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
 
   if (!menuToggle || !mobileDrawer) return;
 
-  menuToggle.addEventListener('click', () => {
-    mobileDrawer.classList.add('open');
-  });
+  const setDrawerOpen = open => {
+    mobileDrawer.classList.toggle('open', open);
+    if (drawerBackdrop) drawerBackdrop.classList.toggle('open', open);
+    document.body.classList.toggle('drawer-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+  };
+
+  menuToggle.addEventListener('click', () => setDrawerOpen(true));
 
   if (drawerClose) {
-    drawerClose.addEventListener('click', () => {
-      mobileDrawer.classList.remove('open');
-    });
+    drawerClose.addEventListener('click', () => setDrawerOpen(false));
   }
+
+  if (drawerBackdrop) {
+    drawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+      setDrawerOpen(false);
+    }
+  });
 
   // Close drawer when clicking a drawer nav link
   const drawerLinks = document.querySelectorAll('.drawer-link');
   drawerLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      mobileDrawer.classList.remove('open');
-    });
+    link.addEventListener('click', () => setDrawerOpen(false));
   });
 }
 

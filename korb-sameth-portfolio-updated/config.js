@@ -48,6 +48,8 @@ const PORTFOLIO_CONFIG = {
       "JSON Data Modeling"
     ],
     tools: [
+      "Video Editing",
+      "Animation & Motion Graphics",
       { name: "Digital Marketing", exp: "6 Months" },
       "Git & GitHub",
       "REST APIs",

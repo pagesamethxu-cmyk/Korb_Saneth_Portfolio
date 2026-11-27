@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Personal Portfolio of Korb Sameth - Telegram Bot & Frontend Developer. Showing off 1 year of Telegram Bot experience and 5 months of Frontend experience.">
   <title>Korb Sameth | Personal Portfolio</title>
   <!-- Google Fonts -->
@@ -46,14 +46,15 @@
       </nav>
 
       <!-- Hamburger Menu for Mobile -->
-      <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
         <i class="ri-menu-3-line"></i>
       </button>
     </div>
   </header>
 
-  <!-- Mobile Drawer Menu -->
-  <div class="mobile-drawer" id="mobileDrawer">
+  <!-- Mobile Drawer Backdrop & Menu -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
     <div class="drawer-header">
       <a href="#" class="logo">
         <span class="logo-accent">&lt;</span>Sameth<span class="logo-accent">.K /&gt;</span>
@@ -147,9 +148,9 @@
         <div class="about-grid">
           <!-- Text content -->
           <div class="about-info card-glass">
-            <div class="about-profile-header" style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
-              <img src="profile.jpg" alt="Korb Sameth" class="about-avatar" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-cyan); box-shadow: 0 0 15px var(--glow-cyan);">
-              <h3 class="about-info-title" style="margin-bottom: 0;">Who I Am</h3>
+            <div class="about-profile-header">
+              <img src="profile.jpg" alt="Korb Sameth" class="about-avatar">
+              <h3 class="about-info-title">Who I Am</h3>
             </div>
             <p id="about-detailed-text" class="about-text">
               I am a passionate developer specializing in building intelligent automation workflows using Telegram Bots and crafting modern, interactive, and responsive web user interfaces. With 1 year of experience in Telegram bots and 5 months in frontend development, I focus on writing clean, efficient, and user-centric code.
@@ -234,11 +235,11 @@
             </ul>
           </div>
 
-          <!-- Digital Marketing & Tools Column -->
+          <!-- Video, Marketing & Tools Column -->
           <div class="skills-card card-glass">
             <div class="skills-card-header">
-              <i class="ri-megaphone-line"></i>
-              <h3>Digital Marketing &amp; Tools</h3>
+              <i class="ri-film-line"></i>
+              <h3>Video, Marketing &amp; Tools</h3>
             </div>
             <ul class="skills-list" id="skills-tools-list">
               <!-- Dynamically populated -->
