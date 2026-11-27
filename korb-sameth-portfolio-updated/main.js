@@ -26,8 +26,30 @@ function initPortfolioData() {
   // 1. Profile information
   document.getElementById('hero-about-text').textContent = profile.aboutMe;
   document.getElementById('about-detailed-text').textContent = profile.aboutMe;
-  document.getElementById('exp-bot').textContent = profile.experience.telegramBot;
-  document.getElementById('exp-frontend').textContent = profile.experience.frontend;
+
+  const statsContainer = document.getElementById('about-stats-container');
+  if (statsContainer && Array.isArray(profile.experienceStats)) {
+    statsContainer.innerHTML = '';
+    profile.experienceStats.forEach(stat => {
+      const card = document.createElement('div');
+      card.className = `stat-card card-glass ${stat.glow || 'glow-indigo'}`;
+      card.innerHTML = `
+        <div class="stat-icon-wrapper">
+          <i class="${stat.icon}"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-number" id="${stat.id}">${stat.value}</span>
+          <span class="stat-label">${stat.label}</span>
+        </div>
+      `;
+      statsContainer.appendChild(card);
+    });
+  } else {
+    const expBot = document.getElementById('exp-bot');
+    const expFrontend = document.getElementById('exp-frontend');
+    if (expBot) expBot.textContent = profile.experience.telegramBot;
+    if (expFrontend) expFrontend.textContent = profile.experience.frontend;
+  }
 
   document.getElementById('contact-email').textContent = profile.email;
   document.getElementById('contact-phone').textContent = profile.phone;
@@ -39,6 +61,7 @@ function initPortfolioData() {
   // 2. Skills list population
   populateSkills('skills-frontend-list', skills.frontend);
   populateSkills('skills-backend-list', skills.backendAndBot);
+  populateSkills('skills-database-list', skills.databaseAndAnalysis);
   populateSkills('skills-tools-list', skills.tools);
 
   // 3. Projects dynamic cards population
@@ -54,14 +77,18 @@ function initPortfolioData() {
 
 function populateSkills(elementId, skillArray) {
   const container = document.getElementById(elementId);
-  if (!container) return;
+  if (!container || !Array.isArray(skillArray)) return;
 
   container.innerHTML = '';
   skillArray.forEach((skill, index) => {
+    const isObj = typeof skill === 'object' && skill !== null;
+    const label = isObj ? skill.name : skill;
+    const expBadge = isObj && skill.exp ? `<span class="skill-exp-tag">${skill.exp}</span>` : '';
+
     const li = document.createElement('li');
     li.className = 'skill-item';
     li.style.setProperty('--item-index', index);
-    li.innerHTML = `<span class="skill-bullet"></span><span>${skill}</span>`;
+    li.innerHTML = `<span class="skill-bullet"></span><span>${label}</span>${expBadge}`;
     container.appendChild(li);
   });
 }
@@ -282,10 +309,10 @@ function initTypingEffect() {
 
   const roles = [
     "Telegram Bots",
+    "Full-Stack Spring Apps",
     "Responsive Frontends",
     "Digital Marketplaces",
-    "Bakong KHQR Systems",
-    "Automation Workflows"
+    "Bakong KHQR Systems"
   ];
   let roleIndex = 0;
   let charIndex = 0;

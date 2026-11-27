@@ -13,13 +13,46 @@ const PORTFOLIO_CONFIG = {
     aboutMe: "I am a passionate developer specializing in building intelligent automation workflows using Telegram Bots and crafting modern, interactive, and responsive web user interfaces. With 1 year of experience in Telegram bots and 5 months in frontend development, I focus on writing clean, efficient, and user-centric code.",
     experience: {
       telegramBot: "1 Year",
-      frontend: "5 Months"
-    }
+      frontend: "5 Months",
+      digitalMarketing: "6 Months",
+      fullStackSpring: "4 Months",
+      databaseAnalysis: "3 Months",
+      sqlPostgres: "6 Months"
+    },
+    experienceStats: [
+      { id: "exp-bot", label: "Telegram Bot Experience", value: "1 Year", icon: "ri-telegram-fill", glow: "glow-indigo" },
+      { id: "exp-frontend", label: "Frontend Web Experience", value: "5 Months", icon: "ri-code-s-slash-line", glow: "glow-violet" },
+      { id: "exp-marketing", label: "Digital Marketing", value: "6 Months", icon: "ri-megaphone-line", glow: "glow-indigo" },
+      { id: "exp-postgres", label: "SQL & PostgreSQL", value: "6 Months", icon: "ri-database-2-line", glow: "glow-violet" },
+      { id: "exp-spring", label: "Full-Stack Spring Developer", value: "4 Months", icon: "ri-leaf-line", glow: "glow-indigo" },
+      { id: "exp-db-analysis", label: "Database Analysis", value: "3 Months", icon: "ri-bar-chart-grouped-line", glow: "glow-violet" }
+    ]
   },
   skills: {
     frontend: ["HTML5", "CSS3 / Flexbox / Grid", "JavaScript (ES6+)", "Responsive Design", "Modern UI/UX Principles"],
-    backendAndBot: ["Python", "Telegram Bot API", "Asyncio / Multiprocessing", "SQLite / aiosqlite", "Java", "Spring Boot", "Maven"],
-    tools: ["Git & GitHub", "REST APIs", "JSON Data Modeling", "Bakong KHQR Payments", "pgAdmin", "SQL Server", "SQLite"]
+    backendAndBot: [
+      "Python",
+      "Telegram Bot API",
+      "Asyncio / Multiprocessing",
+      "Java",
+      "Spring Boot",
+      { name: "Full-Stack Spring Developer", exp: "4 Months" },
+      "Maven"
+    ],
+    databaseAndAnalysis: [
+      { name: "SQL & PostgreSQL", exp: "6 Months" },
+      { name: "Database Analysis", exp: "3 Months" },
+      "SQLite / aiosqlite",
+      "SQL Server",
+      "pgAdmin",
+      "JSON Data Modeling"
+    ],
+    tools: [
+      { name: "Digital Marketing", exp: "6 Months" },
+      "Git & GitHub",
+      "REST APIs",
+      "Bakong KHQR Payments"
+    ]
   },
   projects: [
     {
