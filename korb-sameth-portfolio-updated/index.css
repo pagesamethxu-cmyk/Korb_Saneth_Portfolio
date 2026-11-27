@@ -928,6 +928,7 @@ ul {
 }
 
 .about-avatar {
+  object-position: center 15%;
   transition: transform var(--transition-normal), box-shadow var(--transition-normal);
 }
 
