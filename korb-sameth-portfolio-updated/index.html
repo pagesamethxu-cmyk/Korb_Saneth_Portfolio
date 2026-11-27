@@ -25,6 +25,8 @@
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
     <div class="blob blob-3"></div>
+    <div class="meteor-streak meteor-1"></div>
+    <div class="meteor-streak meteor-2"></div>
     <div class="ambient-particles" id="ambientParticles"></div>
   </div>
 
@@ -54,7 +56,7 @@
 
   <!-- Mobile Drawer Backdrop & Menu -->
   <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
-  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile Navigation">
     <div class="drawer-header">
       <a href="#" class="logo">
         <span class="logo-accent">&lt;</span>Sameth<span class="logo-accent">.K /&gt;</span>
@@ -109,23 +111,17 @@
               <div class="orbit-ring orbit-ring-1"></div>
               <div class="orbit-ring orbit-ring-2"></div>
               <div class="sphere-core"></div>
-              <div class="orbit orbit-1">
-                <i class="ri-telegram-fill tech-icon icon-tg"></i>
+
+              <div class="orbit-group orbit-outer">
+                <span class="orbit-node node-top"><i class="ri-telegram-fill tech-icon icon-tg"></i></span>
+                <span class="orbit-node node-right"><i class="ri-javascript-fill tech-icon icon-js"></i></span>
+                <span class="orbit-node node-bottom"><i class="ri-html5-fill tech-icon icon-html"></i></span>
+                <span class="orbit-node node-left"><i class="ri-terminal-box-fill tech-icon icon-py"></i></span>
               </div>
-              <div class="orbit orbit-2">
-                <i class="ri-html5-fill tech-icon icon-html"></i>
-              </div>
-              <div class="orbit orbit-3">
-                <i class="ri-javascript-fill tech-icon icon-js"></i>
-              </div>
-              <div class="orbit orbit-4">
-                <i class="ri-terminal-box-fill tech-icon icon-py"></i>
-              </div>
-              <div class="orbit orbit-5">
-                <i class="ri-java-fill tech-icon icon-java"></i>
-              </div>
-              <div class="orbit orbit-6">
-                <i class="ri-css3-fill tech-icon icon-css"></i>
+
+              <div class="orbit-group orbit-inner">
+                <span class="orbit-node node-left"><i class="ri-java-fill tech-icon icon-java"></i></span>
+                <span class="orbit-node node-right"><i class="ri-css3-fill tech-icon icon-css"></i></span>
               </div>
             </div>
           </div>
@@ -158,11 +154,15 @@
             <div class="about-details">
               <div class="detail-item">
                 <i class="ri-map-pin-line"></i>
-                <span>Based in Phnom Penh, Cambodia</span>
+                <span id="about-location">Sangkat Chrouy Changvar, Khan Chrouy Changvar, Phnom Penh, Cambodia</span>
+              </div>
+              <div class="detail-item">
+                <i class="ri-graduation-cap-line"></i>
+                <span id="about-education">Norton University — Year 3, Software Development</span>
               </div>
               <div class="detail-item">
                 <i class="ri-mail-line"></i>
-                <span>korbsameth@gmail.com</span>
+                <span id="about-email">korbsameth@gmail.com</span>
               </div>
             </div>
           </div>

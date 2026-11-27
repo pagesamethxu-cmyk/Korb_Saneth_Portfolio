@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollSpy();
   initScrollReveals();
   initCardInteractiveEffects();
+  initTapRipple();
   initContactForm();
 });
 
@@ -53,6 +54,13 @@ function initPortfolioData() {
 
   document.getElementById('contact-email').textContent = profile.email;
   document.getElementById('contact-phone').textContent = profile.phone;
+
+  const aboutLocation = document.getElementById('about-location');
+  if (aboutLocation && profile.location) aboutLocation.textContent = profile.location;
+  const aboutEducation = document.getElementById('about-education');
+  if (aboutEducation && profile.education) aboutEducation.textContent = profile.education;
+  const aboutEmail = document.getElementById('about-email');
+  if (aboutEmail) aboutEmail.textContent = profile.email;
 
   // Update social github links
   const githubLink = document.getElementById('footer-github');
@@ -102,7 +110,9 @@ function createProjectCard(project, index) {
   card.style.setProperty('--reveal-delay', `${index * 110}ms`);
 
   // Custom badges/tags
-  const tagsHtml = project.tags.map(tag => `<span class="tag-badge">${tag}</span>`).join('');
+  const tagsHtml = project.tags
+    .map((tag, tagIdx) => `<span class="tag-badge" style="--tag-index: ${tagIdx}">${tag}</span>`)
+    .join('');
 
   const liveUrl = project.links?.live || '';
   const githubUrl = project.links?.github || '';
@@ -236,8 +246,37 @@ function initScrollReveals() {
     return;
   }
 
+  const animateStatCounter = statCard => {
+    const numEl = statCard.querySelector('.stat-number');
+    if (!numEl || numEl.dataset.counted === 'true') return;
+    const raw = numEl.textContent.trim();
+    const match = raw.match(/^(\d+)\s+(.*)$/);
+    if (!match) return;
+    const target = parseInt(match[1], 10);
+    const suffix = match[2];
+    numEl.dataset.counted = 'true';
+
+    const duration = 900;
+    const start = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = Math.max(t > 0.15 ? 1 : 0, Math.round(target * eased));
+      numEl.textContent = `${current} ${suffix}`;
+      if (t < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        numEl.textContent = raw;
+      }
+    };
+    window.requestAnimationFrame(step);
+  };
+
   const markVisible = el => {
     el.classList.add('is-visible');
+    if (el.classList.contains('stat-card')) {
+      animateStatCounter(el);
+    }
     const delayMs = parseInt(el.style.getPropertyValue('--reveal-delay') || '0', 10) || 0;
     setTimeout(() => {
       el.classList.add('hover-ready');
@@ -252,17 +291,42 @@ function initScrollReveals() {
       }
     });
   }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -30px 0px'
+    threshold: 0.04,
+    rootMargin: '0px 0px 40px 0px'
   });
 
   allTargets.forEach(el => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
+    if (rect.top < window.innerHeight * 0.96) {
       markVisible(el);
     } else {
       observer.observe(el);
     }
+  });
+}
+
+// ---------------------------------------------------------------------------
+// INTERACTIVE TAP / CLICK RIPPLE EFFECT
+// ---------------------------------------------------------------------------
+function initTapRipple() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const selector = '.btn, .project-link-btn, .repo-card, .stat-card';
+  document.addEventListener('pointerdown', event => {
+    const target = event.target.closest(selector);
+    if (!target) return;
+
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 1.4;
+    const ripple = document.createElement('span');
+    ripple.className = 'tap-ripple';
+    ripple.style.width = `${size}px`;
+    ripple.style.height = `${size}px`;
+    ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+    ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+
+    target.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 650);
   });
 }
 
@@ -434,31 +498,45 @@ function initMobileMenu() {
 
   if (!menuToggle || !mobileDrawer) return;
 
-  const setDrawerOpen = open => {
+  const drawerLinks = document.querySelectorAll('.drawer-link');
+  drawerLinks.forEach((link, idx) => {
+    link.style.setProperty('--drawer-index', idx);
+  });
+
+  mobileDrawer.inert = true;
+
+  const setDrawerOpen = (open, returnFocus = false) => {
     mobileDrawer.classList.toggle('open', open);
+    mobileDrawer.setAttribute('aria-hidden', String(!open));
+    mobileDrawer.inert = !open;
     if (drawerBackdrop) drawerBackdrop.classList.toggle('open', open);
     document.body.classList.toggle('drawer-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
+
+    if (open && drawerClose) {
+      setTimeout(() => drawerClose.focus(), 50);
+    } else if (!open && returnFocus) {
+      menuToggle.focus();
+    }
   };
 
   menuToggle.addEventListener('click', () => setDrawerOpen(true));
 
   if (drawerClose) {
-    drawerClose.addEventListener('click', () => setDrawerOpen(false));
+    drawerClose.addEventListener('click', () => setDrawerOpen(false, true));
   }
 
   if (drawerBackdrop) {
-    drawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+    drawerBackdrop.addEventListener('click', () => setDrawerOpen(false, true));
   }
 
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && mobileDrawer.classList.contains('open')) {
-      setDrawerOpen(false);
+      setDrawerOpen(false, true);
     }
   });
 
   // Close drawer when clicking a drawer nav link
-  const drawerLinks = document.querySelectorAll('.drawer-link');
   drawerLinks.forEach(link => {
     link.addEventListener('click', () => setDrawerOpen(false));
   });

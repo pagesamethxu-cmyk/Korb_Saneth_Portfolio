@@ -9,7 +9,8 @@ const PORTFOLIO_CONFIG = {
     phone: "0972089305",
     githubProfile: "https://github.com/korbsameth", // Replace with your actual GitHub profile if different
     telegramBot: "https://t.me/Sabyshop_bot",
-    location: "Phnom Penh, Cambodia",
+    location: "Sangkat Chrouy Changvar, Khan Chrouy Changvar, Phnom Penh, Cambodia",
+    education: "Norton University — Year 3, Software Development",
     aboutMe: "I am a passionate developer specializing in building intelligent automation workflows using Telegram Bots and crafting modern, interactive, and responsive web user interfaces. With 1 year of experience in Telegram bots and 5 months in frontend development, I focus on writing clean, efficient, and user-centric code.",
     experience: {
       telegramBot: "1 Year",
