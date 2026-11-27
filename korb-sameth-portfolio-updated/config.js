@@ -1,4 +1,6 @@
 // config.js
+import sabyshopPreview from './sabyshop-preview.png';
+
 const PORTFOLIO_CONFIG = {
   profile: {
     name: "Korb Sameth",
@@ -20,6 +22,18 @@ const PORTFOLIO_CONFIG = {
     tools: ["Git & GitHub", "REST APIs", "JSON Data Modeling", "Bakong KHQR Payments", "pgAdmin", "SQL Server", "SQLite"]
   },
   projects: [
+    {
+      id: "sabyshop-com",
+      featured: true,
+      badge: "Live Platform",
+      title: "Saby Shop — Automated Digital Marketplace",
+      description: "A live full-stack digital products marketplace (sabyshop.com) for game keys, subscriptions, accounts, and gift cards. Features 15–25 second instant automated delivery, ABA Bank KHQR payment verification, multi-seller onboarding, order tracking, and integrated SAKU AI support.",
+      image: sabyshopPreview,
+      tags: ["React", "Vite", "Spring Boot", "ABA Bank KHQR", "SAKU AI", "Cloudflare Pages"],
+      links: {
+        live: "https://sabyshop.com"
+      }
+    },
     {
       id: "saby-shop-bot",
       title: "Saby Shop Telegram Bot",

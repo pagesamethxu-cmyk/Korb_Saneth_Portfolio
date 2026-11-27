@@ -1,13 +1,20 @@
 // main.js
 import PORTFOLIO_CONFIG from './config.js';
 
+document.documentElement.classList.add('js-motion');
+
 document.addEventListener('DOMContentLoaded', () => {
   initPortfolioData();
+  initAmbientParticles();
   initHeaderScroll();
+  initScrollProgress();
   initMobileMenu();
   initTypingEffect();
   initClipboardCopy();
   initScrollSpy();
+  initScrollReveals();
+  initCardInteractiveEffects();
+  initContactForm();
 });
 
 // ---------------------------------------------------------------------------
@@ -21,10 +28,10 @@ function initPortfolioData() {
   document.getElementById('about-detailed-text').textContent = profile.aboutMe;
   document.getElementById('exp-bot').textContent = profile.experience.telegramBot;
   document.getElementById('exp-frontend').textContent = profile.experience.frontend;
-  
+
   document.getElementById('contact-email').textContent = profile.email;
   document.getElementById('contact-phone').textContent = profile.phone;
-  
+
   // Update social github links
   const githubLink = document.getElementById('footer-github');
   if (githubLink) githubLink.href = profile.githubProfile;
@@ -38,8 +45,8 @@ function initPortfolioData() {
   const projectsContainer = document.getElementById('projects-container');
   if (projectsContainer) {
     projectsContainer.innerHTML = '';
-    projects.forEach(project => {
-      const card = createProjectCard(project);
+    projects.forEach((project, index) => {
+      const card = createProjectCard(project, index);
       projectsContainer.appendChild(card);
     });
   }
@@ -48,41 +55,55 @@ function initPortfolioData() {
 function populateSkills(elementId, skillArray) {
   const container = document.getElementById(elementId);
   if (!container) return;
-  
+
   container.innerHTML = '';
-  skillArray.forEach(skill => {
+  skillArray.forEach((skill, index) => {
     const li = document.createElement('li');
     li.className = 'skill-item';
+    li.style.setProperty('--item-index', index);
     li.innerHTML = `<span class="skill-bullet"></span><span>${skill}</span>`;
     container.appendChild(li);
   });
 }
 
-function createProjectCard(project) {
+function createProjectCard(project, index) {
   const card = document.createElement('div');
   card.className = 'project-card card-glass';
-  
+  if (project.featured) {
+    card.classList.add('project-card--featured');
+  }
+  card.style.setProperty('--reveal-delay', `${index * 110}ms`);
+
   // Custom badges/tags
   const tagsHtml = project.tags.map(tag => `<span class="tag-badge">${tag}</span>`).join('');
-  
-  // Live button check (e.g. if it is Telegram bot, label it "Telegram Bot", otherwise "Live Demo")
-  const isTgBot = project.links.live.includes('t.me/');
-  const liveBtnLabel = isTgBot 
-    ? 'Telegram Bot <i class="ri-telegram-line"></i>' 
-    : 'Live Demo <i class="ri-external-link-line"></i>';
-  
-  const liveBtnClass = isTgBot ? 'link-primary' : 'link-secondary';
-  
-  // Handle empty or placeholder live links
-  const hasLiveLink = project.links.live && project.links.live !== '#';
-  const liveLinkHtml = hasLiveLink 
-    ? `<a href="${project.links.live}" target="_blank" rel="noopener noreferrer" class="project-link-btn ${liveBtnClass}">${liveBtnLabel}</a>`
+
+  const liveUrl = project.links?.live || '';
+  const githubUrl = project.links?.github || '';
+  const isTgBot = liveUrl.includes('t.me/');
+  const hasLiveLink = Boolean(liveUrl && liveUrl !== '#');
+  const hasGithubLink = Boolean(githubUrl && githubUrl !== '#');
+
+  const liveBtnLabel = isTgBot
+    ? 'Telegram Bot <i class="ri-telegram-line"></i>'
+    : 'Visit Live Site <i class="ri-external-link-line"></i>';
+
+  const liveLinkHtml = hasLiveLink
+    ? `<a href="${liveUrl}" target="_blank" rel="noopener noreferrer" class="project-link-btn link-primary">${liveBtnLabel}</a>`
     : '';
+
+  const githubLinkHtml = hasGithubLink
+    ? `<a href="${githubUrl}" target="_blank" rel="noopener noreferrer" class="project-link-btn link-secondary">
+        GitHub Repo <i class="ri-github-line"></i>
+      </a>`
+    : '';
+
+  const badgeLabel = project.badge || (isTgBot ? 'Bot' : 'Frontend');
+  const liveDotHtml = hasLiveLink ? '<span class="badge-live-dot" aria-hidden="true"></span>' : '';
 
   card.innerHTML = `
     <div class="project-img-wrapper">
-      <img src="${project.image}" alt="${project.title}" class="project-img">
-      <span class="project-badge">${isTgBot ? 'Bot' : 'Frontend'}</span>
+      <img src="${project.image}" alt="${project.title}" class="project-img" loading="lazy">
+      <span class="project-badge ${hasLiveLink ? 'is-live' : ''}">${liveDotHtml}${badgeLabel}</span>
     </div>
     <div class="project-info">
       <h3 class="project-title">${project.title}</h3>
@@ -90,14 +111,166 @@ function createProjectCard(project) {
       <div class="project-tags">${tagsHtml}</div>
       <div class="project-links">
         ${liveLinkHtml}
-        <a href="${project.links.github}" target="_blank" rel="noopener noreferrer" class="project-link-btn link-secondary">
-          GitHub Repo <i class="ri-github-line"></i>
-        </a>
+        ${githubLinkHtml}
       </div>
     </div>
   `;
-  
+
   return card;
+}
+
+// ---------------------------------------------------------------------------
+// AMBIENT FLOATING PARTICLES
+// ---------------------------------------------------------------------------
+function initAmbientParticles() {
+  const container = document.getElementById('ambientParticles');
+  if (!container) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return;
+
+  const count = 20;
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'particle';
+    const size = 2 + (i % 4);
+    dot.style.width = `${size}px`;
+    dot.style.height = `${size}px`;
+    dot.style.left = `${(i * 19 + 7) % 98}%`;
+    dot.style.top = `${(i * 29 + 11) % 95}%`;
+    dot.style.setProperty('--p-duration', `${12 + (i % 7) * 3}s`);
+    dot.style.setProperty('--p-delay', `${-(i % 6) * 2.5}s`);
+    dot.style.setProperty('--p-drift', `${((i % 2 === 0 ? 1 : -1) * (16 + (i % 5) * 8))}px`);
+    fragment.appendChild(dot);
+  }
+
+  container.appendChild(fragment);
+}
+
+// ---------------------------------------------------------------------------
+// SCROLL PROGRESS BAR
+// ---------------------------------------------------------------------------
+function initScrollProgress() {
+  const bar = document.getElementById('scrollProgress');
+  if (!bar) return;
+
+  let ticking = false;
+  const update = () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+    bar.style.transform = `scaleX(${progress})`;
+    ticking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  update();
+}
+
+// ---------------------------------------------------------------------------
+// SCROLL-TRIGGERED REVEAL ANIMATIONS
+// ---------------------------------------------------------------------------
+function initScrollReveals() {
+  const revealGroups = [
+    { selector: '.section-header', variant: 'reveal-up', stagger: 0 },
+    { selector: '.about-info', variant: 'reveal-left', stagger: 0 },
+    { selector: '.stat-card', variant: 'reveal-right', stagger: 120 },
+    { selector: '.skills-card', variant: 'reveal-up', stagger: 110 },
+    { selector: '.project-card', variant: 'reveal-scale', stagger: 110 },
+    { selector: '.repo-card', variant: 'reveal-up', stagger: 60 },
+    { selector: '.contact-card', variant: 'reveal-left', stagger: 90 },
+    { selector: '.contact-form-container', variant: 'reveal-right', stagger: 120 }
+  ];
+
+  const allTargets = [];
+
+  revealGroups.forEach(({ selector, variant, stagger }) => {
+    const nodes = document.querySelectorAll(selector);
+    nodes.forEach((el, index) => {
+      el.classList.add('reveal', variant);
+      if (stagger > 0 && !el.style.getPropertyValue('--reveal-delay')) {
+        el.style.setProperty('--reveal-delay', `${index * stagger}ms`);
+      }
+      allTargets.push(el);
+    });
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    allTargets.forEach(el => {
+      el.classList.add('is-visible', 'hover-ready');
+    });
+    return;
+  }
+
+  const markVisible = el => {
+    el.classList.add('is-visible');
+    const delayMs = parseInt(el.style.getPropertyValue('--reveal-delay') || '0', 10) || 0;
+    setTimeout(() => {
+      el.classList.add('hover-ready');
+    }, delayMs + 850);
+  };
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        markVisible(entry.target);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -30px 0px'
+  });
+
+  allTargets.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      markVisible(el);
+    } else {
+      observer.observe(el);
+    }
+  });
+}
+
+// ---------------------------------------------------------------------------
+// INTERACTIVE CARD SPOTLIGHT & 3D TILT
+// ---------------------------------------------------------------------------
+function initCardInteractiveEffects() {
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!isFinePointer || prefersReducedMotion) return;
+
+  const cards = document.querySelectorAll('.card-glass');
+  cards.forEach(card => {
+    const enableTilt = card.classList.contains('project-card') || card.classList.contains('stat-card');
+
+    card.addEventListener('mousemove', event => {
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+
+      if (enableTilt && rect.width > 0 && rect.height > 0) {
+        const rx = (((y / rect.height) - 0.5) * -5).toFixed(2);
+        const ry = (((x / rect.width) - 0.5) * 5).toFixed(2);
+        card.style.setProperty('--tilt-x', `${rx}deg`);
+        card.style.setProperty('--tilt-y', `${ry}deg`);
+      }
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+    });
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -107,7 +280,13 @@ function initTypingEffect() {
   const typingElement = document.getElementById('typing-text');
   if (!typingElement) return;
 
-  const roles = ["Telegram Bots", "Responsive Frontends", "Bakong KHQR Systems", "Automation Workflows"];
+  const roles = [
+    "Telegram Bots",
+    "Responsive Frontends",
+    "Digital Marketplaces",
+    "Bakong KHQR Systems",
+    "Automation Workflows"
+  ];
   let roleIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
@@ -115,7 +294,7 @@ function initTypingEffect() {
 
   function type() {
     const currentRole = roles[roleIndex];
-    
+
     if (isDeleting) {
       typingElement.textContent = currentRole.substring(0, charIndex - 1);
       charIndex--;
@@ -147,7 +326,7 @@ function initTypingEffect() {
 // ---------------------------------------------------------------------------
 function initClipboardCopy() {
   const copyButtons = document.querySelectorAll('.copy-btn');
-  
+
   copyButtons.forEach(button => {
     button.addEventListener('click', async () => {
       const textToCopy = button.getAttribute('data-copy');
@@ -155,10 +334,10 @@ function initClipboardCopy() {
 
       try {
         await navigator.clipboard.writeText(textToCopy);
-        
+
         // Add success class for styling feedback tooltip
         button.classList.add('copied');
-        
+
         // Change icon temporarily
         const icon = button.querySelector('i');
         if (icon) {
@@ -181,6 +360,27 @@ function initClipboardCopy() {
 }
 
 // ---------------------------------------------------------------------------
+// CONTACT FORM FEEDBACK
+// ---------------------------------------------------------------------------
+function initContactForm() {
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+  if (!form) return;
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (status) {
+      status.textContent = 'Thanks for reaching out! Korb Sameth will respond soon.';
+      status.classList.add('visible');
+      setTimeout(() => {
+        status.classList.remove('visible');
+      }, 4500);
+    }
+    form.reset();
+  });
+}
+
+// ---------------------------------------------------------------------------
 // HEADER SCROLL TRANSITION EFFECT
 // ---------------------------------------------------------------------------
 function initHeaderScroll() {
@@ -193,7 +393,7 @@ function initHeaderScroll() {
     } else {
       header.classList.remove('scrolled');
     }
-  });
+  }, { passive: true });
 }
 
 // ---------------------------------------------------------------------------
@@ -203,7 +403,7 @@ function initMobileMenu() {
   const menuToggle = document.getElementById('menuToggle');
   const drawerClose = document.getElementById('drawerClose');
   const mobileDrawer = document.getElementById('mobileDrawer');
-  
+
   if (!menuToggle || !mobileDrawer) return;
 
   menuToggle.addEventListener('click', () => {
@@ -231,10 +431,10 @@ function initMobileMenu() {
 function initScrollSpy() {
   const sections = document.querySelectorAll('section');
   const navLinks = document.querySelectorAll('.nav-link:not(.nav-btn)');
-  
+
   window.addEventListener('scroll', () => {
     let currentSectionId = '';
-    
+
     sections.forEach(section => {
       const sectionTop = section.offsetTop - 120; // Scroll offset padding
       const sectionHeight = section.clientHeight;
@@ -249,5 +449,5 @@ function initScrollSpy() {
         link.classList.add('active');
       }
     });
-  });
+  }, { passive: true });
 }
